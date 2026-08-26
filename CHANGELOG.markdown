@@ -2,6 +2,10 @@
 
 Authority does its best to use [semantic versioning](http://semver.org).
 
+## 5.1.0
+
+- Adds support for Rails 8.1
+
 ## 5.0.0
 
 - Drops support for Ruby 2.1-3.1 (all EOL upstream)

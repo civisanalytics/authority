@@ -33,7 +33,8 @@ If you're using it with Rails controllers, it requires that you already have som
   - [Using ./start_container.sh with command line arguments](#start_container_with_command_line_arguments)
   - [Need to rebuild the docker image?](#rebuild_docker_image)
   - [Want to start the container and immediately run a command?](#start_container_immediately_run_command)
-  - [If we ever need to migrate to Pundit](#migrate_to_pundit)
+  - [Adding Support for a New Rails Version](#adding_rails_support)
+* [If we ever need to migrate to Pundit](#migrate_to_pundit)
 
 <a name="intro"></a>
 
@@ -615,6 +616,20 @@ For example, to spin up a container with Ruby 3.4 and Rails 8.0, you have the fo
   ./srart_container.sh --rails 6.1 --ruby 3.2 --command "echo 'hello world'"
   ./srart_container.sh --rails 6.1 --ruby 3.2 --command "echo rspec
 ```
+
+<a name="adding_rails_support"></a>
+
+### Adding Support for a New Rails Version
+
+When a new Rails version is released, update the following files to add support for it:
+
+1. `gemfiles/<version>.gemfile` - Add a new gemfile pinning `rails` to the new minor version (e.g. `gem 'rails', '~> 8.1'`), modeled after the existing gemfiles in that directory.
+2. `.github/workflows/ci.yml` - Add the new version to the `gemfile` matrix so it's covered by CI.
+3. `authority.gemspec` - Bump the `activesupport` upper bound if the new Rails version exceeds it (e.g. `< 9`).
+4. `lib/authority/version.rb` - Bump the gem version.
+5. `CHANGELOG.markdown` - Add an entry noting the new Rails version support.
+
+After making these changes, use the [Docker setup](#docker) to spin up a container on the new Rails version and run `rspec` to confirm the suite passes before opening a PR.
 
 <a name="migrate_to_pundit"></a>
 

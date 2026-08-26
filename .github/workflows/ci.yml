@@ -22,6 +22,7 @@ jobs:
           - '7.1'
           - '7.2'
           - '8.0'
+          - '8.1'
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.gemfile }}.gemfile
     steps:
